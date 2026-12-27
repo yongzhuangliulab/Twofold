@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twofold"
+version = "1.0.0"
+description = "Integration of spatial transcriptomics and mass spectrometry imaging"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.7",
+    "scikit-learn>=0.24",
+    "pandas>=1.3",
+    "torch>=2.0",
+]
+
+[tool.setuptools]
+packages = ["twofold"]
