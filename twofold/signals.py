@@ -132,7 +132,8 @@ def msi_specific_signals(section, sigma=130.0, windows=None, n_features=500, thr
     Gaussian noise that passed through the same steps, and extrapolated to unlimited sequencing depth.
 
     sigma      : assumed registration error in micrometres; 200 is the more cautious choice
-    windows    : {name: (low, high)}, m/z windows whose summed intensity is tested in addition; section.mz must be numeric
+    windows    : {name: (low, high)}, m/z windows whose summed intensity is tested in addition; section.mz must be numeric.
+                 A window that holds a single feature of those tested gives that feature its name and is not tested twice
     n_features : number of most variable MSI features to test
     threshold  : effect size that a called feature must exceed
     Returns a SignalResult."""
@@ -141,7 +142,14 @@ def msi_specific_signals(section, sigma=130.0, windows=None, n_features=500, thr
     chosen = most_variable(L, n_features)
     Y, names = L[:, chosen], [str(x) for x in np.asarray(section.mz)[chosen]]
     if windows:
-        Y, names = np.hstack([Y, _window_intensity(section, windows)]), names + list(windows)
+        total, added = _window_intensity(section, windows), []
+        for j, name in enumerate(windows):
+            same = np.flatnonzero(np.abs(Y - total[:, [j]]).max(0) <= 1e-9)
+            if len(same):
+                names[same[0]] = name
+            else:
+                added.append(j)
+        Y, names = np.hstack([Y, total[:, added]]), names + [list(windows)[j] for j in added]
     Y = zscore(Y)
     total_ions = zscore(np.log1p(np.clip(section.msi, 0, None).sum(1))[:, None])
 

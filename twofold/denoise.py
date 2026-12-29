@@ -28,7 +28,7 @@ def crossfit_directions(X_list, ring_list, folds_list, n=N_COMPONENTS, seed=0):
 
     X_list: standardized expression of every section (spots x genes); ring_list: binary first-ring adjacency.
     The directions of a fold are computed without the spots of the fold, so the noise of a spot does not take part in
-    choosing the directions it is projected on. They are rotated within their span to the directions of all spots.
+    choosing the subspace it is projected on. They are rotated within their span to the directions of all spots.
     Returns {fold: genes x n}."""
     one = len(X_list) == 1
     X = np.asarray(X_list[0], np.float64) if one else np.vstack(X_list)
