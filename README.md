@@ -5,7 +5,7 @@ Twofold integrates spatial transcriptomics with mass spectrometry imaging (MSI) 
 - **A joint representation** for spatial regions and other downstream analyses. The transcriptome is denoised by a filter and a small network that learn from held-out molecules, and is joined with the MSI components that have spatial structure. It is meant for transcriptomes with few reads. **Twofold** is trained on all sections of a tissue; **Twofold-S** works on one section without a network.
 - **A test for MSI-specific signals.** It finds MSI features whose spatial structure the transcriptome does not explain, and accounts for registration error and sequencing depth.
 
-This is the code of the method in the paper *Twofold: Integration of Spatial Transcriptomics and Mass Spectrometry Imaging to Compensate for Scarce Transcripts and Isolate Signals Beyond the Transcriptome*.
+This is the code of the method in the paper *Twofold: Integrating Mass Spectrometry Imaging with Low-Depth Spatial Transcriptomics and Detecting Signals beyond the Transcriptome*.
 
 ## Installation
 
