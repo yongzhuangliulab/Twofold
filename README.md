@@ -60,6 +60,19 @@ signals.residuals    # spots x features: the part of each feature that the trans
 
 `sigma` is the assumed registration error in micrometres. A larger value, such as 200, is more cautious. A known ion can be tested through its m/z window, for example `windows={"drug": (550.150, 550.165)}`.
 
+## Scripts of the paper
+
+The folder `reproduce/` holds the first scripts behind the results of the paper. The usage is at the top of each script.
+
+| File | Content |
+|---|---|
+| `gain.py` | gain from MSI at seven sequencing depths, and share of the MSI that the transcriptome predicts |
+| `representations.py` | Twofold, Twofold-S and two baselines at five sequencing depths: decoding, recovery and clustering |
+| `readouts.py` | the readouts of a representation |
+| `common.py` | datasets, file format of a section, statistics |
+
+They also need `anndata`, and one file per section with the registered MSI; `save` in `common.py` writes this file. The scripts that prepare these files from the public data, the comparison methods, the evaluation of the test and the figures are being organized and will be added step by step.
+
 ## Files
 
 | File | Content |
